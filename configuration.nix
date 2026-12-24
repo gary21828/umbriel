@@ -62,13 +62,12 @@
     };
   };
 
-  # Graphics (Intel; adjust for AMD/NVIDIA)
+  # Graphics (Intel HD 4600, Haswell / Gen7.5; same as the niri repo)
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
-      intel-media-driver # VA-API for Broadwell and newer
-      vpl-gpu-rt         # oneVPL for Gen12 and newer
-      libva-utils        # vainfo
+      intel-vaapi-driver # i965 VA-API backend for Haswell
+      libva-utils # vainfo
     ];
   };
 
@@ -160,7 +159,6 @@
   environment.systemPackages = with pkgs; [
     # Umbriel starts Xwayland itself; no xwayland-satellite helper is needed.
     polkit_gnome
-    nautilus
     wl-clipboard
     xdg-utils
   ];
@@ -179,7 +177,7 @@
 
   # Make Electron apps use Wayland natively and set the default editor.
   # nixpkgs sets EDITOR=nano via mkDefault, so this wins. Session-level
-  # variables (not just bash) so GUI apps launched by Umbriel/Nautilus see them.
+  # variables (not just bash) so GUI apps launched by Umbriel/Luciole see them.
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     EDITOR = "micro";
@@ -202,6 +200,7 @@
     };
   };
 
-  # Keep at the release initially installed on this machine.
-  system.stateVersion = "26.05";
+  # Baseline for new installations. Preserve an existing machine’s original
+  # state version unless its migration implications have been reviewed.
+  system.stateVersion = "26.11";
 }

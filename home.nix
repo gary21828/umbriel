@@ -21,8 +21,9 @@
     ./programs/development.nix
   ];
 
-  # Keep unchanged after initial installation (username and homeDirectory are set by the NixOS module).
-  home.stateVersion = "26.05";
+  # Baseline for new installations; preserve the original state version for
+  # existing homes unless intentionally migrating.
+  home.stateVersion = "26.11";
 
   # Export XDG base directory environment variables
   xdg.enable = true;
@@ -31,7 +32,7 @@
   # not manage `~/.config/mimeapps.list` at all and the entries below are
   # silently ignored.
   # (EDITOR/VISUAL are set system-wide in configuration.nix so that GUI apps
-  # launched by niri see them, not just Home Manager shells.)
+  # launched by Umbriel see them, not just Home Manager shells.)
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
@@ -42,7 +43,7 @@
       "text/x-shellscript" = "micro.desktop";
       "application/json" = "micro.desktop";
       "application/xml" = "micro.desktop";
-      "inode/directory" = "org.gnome.Nautilus.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
       "text/html" = "firefox.desktop";
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";

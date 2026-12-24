@@ -2,6 +2,8 @@
   description = "NixOS Umbriel config";
 
   inputs = {
+    # Match the Niri configuration: use only the rolling nixos-unstable
+    # package channel (the lock file records the exact 26.11-era revision).
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
@@ -27,6 +29,7 @@
     # Wayland compositor. Track the cachix branch so CI-cached binaries are
     # selected. Do NOT make its nixpkgs follow ours: the cache store paths are
     # built against the revision locked in Umbriel's own flake.lock.
+    # That revision also comes from nixos-unstable, not a stable channel.
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
   };
 

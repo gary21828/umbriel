@@ -32,7 +32,7 @@
     opencode # terminal AI coding agent
     featherpad # lightweight Qt editor
 
-    # Adwaita provides the XCursor theme used by niri; application icons come
+    # Adwaita provides the XCursor theme used by Umbriel; application icons come
     # from gtk.iconTheme in ./gtk.nix (Papirus).
     adwaita-icon-theme
   ];
@@ -80,10 +80,10 @@
   # `programs.micro.settings` instead if you ever want it declarative.
   xdg.configFile."micro/settings.json".enable = false;
 
-  # Nautilus "Open With" handler for text files.
+  # Luciole "Open With" handler for text files.
   #
   # The upstream `micro.desktop` entry is `Terminal=true`, and this session has
-  # no default terminal registered with GIO, so launching it from Nautilus
+  # no default terminal registered with GIO, so launching it from a file manager
   # silently does nothing. Override the *same* desktop-file ID (`micro.desktop`)
   # so the mime associations in ../home.nix keep resolving, but run micro
   # inside Alacritty with `Terminal=false`.

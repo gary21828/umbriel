@@ -81,7 +81,7 @@
 
     # Apps and shell
     "Mod+T" = { action = "spawn alacritty", repeat = false }
-    "Mod+E" = { action = "spawn nautilus", repeat = false }
+    "Mod+E" = { action = "spawn luciole", repeat = false }
     "Mod+B" = { action = "spawn firefox", repeat = false }
     "Mod+Shift+B" = { action = "spawn librewolf", repeat = false }
     "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
@@ -89,35 +89,41 @@
     "Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
     "Mod+Shift+Comma" = { action = "spawn noctalia msg settings", repeat = false }
 
+    # The custom table replaces built-in binds. Restore explicit close,
+    # overview and session-quit (with confirmation) shortcuts.
+    "Mod+Q" = { action = "window-close", repeat = false }
+    "Mod+O" = { action = "overview-toggle", repeat = false }
+    "Mod+Escape" = { action = "session-quit", repeat = false }
+
     # Focus and movement
-    "Mod+Left" = "focus-column-left"
-    "Mod+Right" = "focus-column-right"
-    "Mod+Up" = "focus-window-up"
-    "Mod+Down" = "focus-window-down"
-    "Mod+Shift+Left" = "move-column-left"
-    "Mod+Shift+Right" = "move-column-right"
-    "Mod+Shift+Up" = "move-window-up"
-    "Mod+Shift+Down" = "move-window-down"
+    "Mod+Left" = "window-focus-left"
+    "Mod+Right" = "window-focus-right"
+    "Mod+Up" = "window-focus-up"
+    "Mod+Down" = "window-focus-down"
+    "Mod+Shift+Left" = "column-move-left"
+    "Mod+Shift+Right" = "column-move-right"
+    "Mod+Shift+Up" = "window-move-up"
+    "Mod+Shift+Down" = "window-move-down"
 
     # Workspaces
-    "Mod+1" = "focus-workspace 1"
-    "Mod+2" = "focus-workspace 2"
-    "Mod+3" = "focus-workspace 3"
-    "Mod+4" = "focus-workspace 4"
-    "Mod+5" = "focus-workspace 5"
-    "Mod+6" = "focus-workspace 6"
-    "Mod+7" = "focus-workspace 7"
-    "Mod+8" = "focus-workspace 8"
-    "Mod+9" = "focus-workspace 9"
-    "Mod+Shift+1" = "move-column-to-workspace 1"
-    "Mod+Shift+2" = "move-column-to-workspace 2"
-    "Mod+Shift+3" = "move-column-to-workspace 3"
-    "Mod+Shift+4" = "move-column-to-workspace 4"
-    "Mod+Shift+5" = "move-column-to-workspace 5"
-    "Mod+Shift+6" = "move-column-to-workspace 6"
-    "Mod+Shift+7" = "move-column-to-workspace 7"
-    "Mod+Shift+8" = "move-column-to-workspace 8"
-    "Mod+Shift+9" = "move-column-to-workspace 9"
+    "Mod+1" = "workspace-switch 1"
+    "Mod+2" = "workspace-switch 2"
+    "Mod+3" = "workspace-switch 3"
+    "Mod+4" = "workspace-switch 4"
+    "Mod+5" = "workspace-switch 5"
+    "Mod+6" = "workspace-switch 6"
+    "Mod+7" = "workspace-switch 7"
+    "Mod+8" = "workspace-switch 8"
+    "Mod+9" = "workspace-switch 9"
+    "Mod+Shift+1" = "column-move-to-workspace 1"
+    "Mod+Shift+2" = "column-move-to-workspace 2"
+    "Mod+Shift+3" = "column-move-to-workspace 3"
+    "Mod+Shift+4" = "column-move-to-workspace 4"
+    "Mod+Shift+5" = "column-move-to-workspace 5"
+    "Mod+Shift+6" = "column-move-to-workspace 6"
+    "Mod+Shift+7" = "column-move-to-workspace 7"
+    "Mod+Shift+8" = "column-move-to-workspace 8"
+    "Mod+Shift+9" = "column-move-to-workspace 9"
 
     # Layout and window management
     "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
