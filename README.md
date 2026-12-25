@@ -28,7 +28,7 @@ Personal NixOS + Home Manager flake configuration for a machine running the [Umb
 ├── flake.nix                  # Flake inputs and nixosConfiguration
 ├── flake.lock
 ├── configuration.nix          # System configuration
-├── hardware-configuration.nix # Hardware (generated; do not edit by hand)
+├── hardware-configuration.nix # Machine-specific; supply locally (ignored by Git)
 ├── home.nix                   # Home Manager entry point
 └── programs/                  # Modular Home Manager configs
     ├── umbriel.nix            # Umbriel compositor config (TOML)
@@ -67,23 +67,32 @@ mkdir -p ~/nixos
 git clone https://github.com/gary21828/umbriel.git ~/nixos
 ```
 
-Rebuild:
+Supply the machine-specific hardware module before building. The repository imports `hardware-configuration.nix`, but intentionally does not track it. On an existing NixOS installation, copy the correct generated file into the checkout if it is missing:
+
+```bash
+cp /etc/nixos/hardware-configuration.nix ~/nixos/hardware-configuration.nix
+```
+
+If your existing checkout still tracks the hardware file, back it up **outside the checkout before pulling** this change, then restore it locally. On a fresh install, use the hardware file generated for the target machine instead. Do not commit this file.
+
+Build first, then switch if the build succeeds:
 
 ```bash
 cd ~/nixos
-nixos-rebuild build --flake .#nixos
-sudo nixos-rebuild switch --flake .#nixos
-# or with nh:
-nh os switch
+nixos-rebuild build --flake "path:$PWD#nixos" &&
+  sudo nixos-rebuild switch --flake "path:$PWD#nixos"
+# Optional alternative after a successful build:
+# nh os switch "path:$PWD"
 ```
+
+The explicit `path:` reference includes the ignored hardware file. Keep the checkout clean of unrelated private files, because Nix may copy untracked files into the store. The configured rebuild aliases and nh default also use a path reference.
 
 Home Manager is integrated as a NixOS module, so user config is applied automatically on rebuild.
 
 ### First-time notes
 
-- Hardware config is machine-specific. On a new machine use its generated hardware configuration and merge carefully. If the file is untracked, build/switch using `--flake "path:$PWD#nixos"` from a clean checkout (untracked files can be copied to the Nix store).
 - On an existing installation, retain the original system and Home Manager state versions unless you have reviewed all migration implications; upgrading the package channel alone does not require changing either state version.
-- Before activating, verify the Btrfs UUIDs and subvolume names against the target machine. The checked-in root/home/nix use a different UUID from `/.snapshots` and `/var/log`; confirm this is intentional or adapt the mount definitions to the generated layout. Do not create or format partitions just to match these example values. The configured subvolumes must already exist for mounts to succeed.
+- Before activating, verify the Btrfs UUIDs and subvolume names against the target machine. The extra mounts `/.snapshots` and `/var/log` still have hard-coded UUIDs in `configuration.nix`; compare those with the local root/home/nix filesystems and adapt them if needed. Do not create or format partitions just to match these example values. The configured subvolumes must already exist for mounts to succeed.
 - Ensure the `noctalia.cachix.org` substituter is trusted (already configured in the flake).
 
 ## Keybinds (Umbriel)

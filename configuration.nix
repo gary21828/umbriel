@@ -133,7 +133,8 @@
   # Flake helper and scheduled store cleanup
   programs.nh = {
     enable = true;
-    flake = flakeDir;
+    # Include the local hardware module even when ignored by Git.
+    flake = "path:${flakeDir}";
     clean = {
       enable = true;
       extraArgs = "--keep-since 7d --keep 3";
